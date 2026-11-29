@@ -1,61 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Projeto Charis
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de gestão de beneficiários, profissionais, atendimentos, cestas básicas e salas de aula.
 
-## About Laravel
+```
+projetoCharis/
+├── backend/    API REST — Laravel 12 + Sanctum (token Bearer) + DomPDF
+└── frontend/   SPA — Angular 21 + PrimeNG (baseado no template Sakai)
+```
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Rodando localmente
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Backend (http://localhost:8000)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+cd backend
+composer install
+cp .env.example .env        # ajuste DB_* (MySQL) e CORS_ALLOWED_ORIGINS
+php artisan key:generate
+php artisan migrate --seed  # cria usuários iniciais, estados, cidades, áreas e tipos
+php artisan serve
+```
 
-## Learning Laravel
+Dados fictícios para testar as telas (~14 meses de histórico, só roda em banco sem beneficiários/lançamentos):
+`php artisan db:seed --class=DemoSeeder` — cria também `secretaria@charis.org` e `tesouraria@charis.org` (senha `charis2026`).
+**Nunca rode em produção.**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Testes: `php artisan test` (SQLite em memória, não toca no banco real).
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Notificações de aniversário rodam pelo agendador. Em produção, mantenha o cron
+`* * * * * php /caminho/backend/artisan schedule:run`. Em desenvolvimento, use `php artisan schedule:work`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Frontend (http://localhost:4200)
 
-## Laravel Sponsors
+```bash
+cd frontend
+npm install
+npm start
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+A URL da API fica em `src/environments/environment.development.ts` (dev) e
+`src/environments/environment.ts` (build de produção, padrão `/api` no mesmo domínio).
 
-### Premium Partners
+## API
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Todas as rotas ficam em `/api` e, exceto o login, exigem `Authorization: Bearer <token>`.
 
-## Contributing
+| Recurso | Endpoints |
+|---|---|
+| Auth | `POST auth/login`, `POST auth/logout`, `GET/PUT auth/me`, `PUT auth/me/password` |
+| Dashboard | `GET dashboard?ano=` |
+| Apoio | `GET lookups/areas`, `lookups/tipos-atendimento`, `lookups/cidades?search=`, `lookups/horarios`, `lookups/opcoes` |
+| Beneficiários | CRUD `beneficiarios` + `PATCH beneficiarios/{id}/toggle-status` |
+| Profissionais | CRUD `profissionais` + `PATCH profissionais/{id}/toggle-status` |
+| Atendimentos | CRUD `atendimentos` + `GET atendimentos/resumo` |
+| Agendamentos | CRUD `agendamentos?status=` + `POST {id}/confirmar`, `PATCH {id}/cancelar`, `GET {id}/prontuario` (PDF) |
+| Cestas | CRUD `cestas` |
+| Salas | CRUD `salas` + `POST salas/{id}/alunos`, `DELETE salas/{id}/alunos/{beneficiario}` |
+| Relatórios (PDF) | `GET relatorios/atendimentos/periodo`, `relatorios/atendimentos/beneficiario`, `relatorios/cestas`, `relatorios/anual` |
+| Financeiro | `GET financeiro/resumo?ano=`, `GET financeiro/relatorio` (PDF), CRUD `financeiro/categorias`, CRUD `financeiro/lancamentos?tipo=&status=&data_inicio=&data_fim=&search=` + `PATCH {id}/pagar`, `PATCH {id}/cancelar` |
+| Auditoria | `GET auditoria?evento=&modelo=&user_id=&data_inicio=&data_fim=&search=&page=`, `GET auditoria/filtros`, `GET auditoria/{id}` |
+| Notificações | `GET notificacoes`, `GET notificacoes/contagem`, `PATCH notificacoes/{id}/lida`, `POST notificacoes/marcar-todas-como-lidas` |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Perfis de acesso
 
-## Code of Conduct
+| Perfil | Acessa |
+|---|---|
+| `admin` | Tudo, inclusive Usuários e Auditoria |
+| `secretario` | Dashboard, beneficiários, profissionais, atendimentos, cestas, salas e relatórios |
+| `tesoureiro` | Financeiro |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Todos acessam notificações e o próprio perfil. No backend a regra é o middleware `perfil:...` em `routes/api.php`
+(admin passa em todos); no front, `perfilGuard(...)` nas rotas e o campo `perfis` dos itens do menu.
+Usuários desativados não conseguem entrar e perdem as sessões abertas.
 
-## Security Vulnerabilities
+### Auditoria
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Models que usam o trait `App\Models\Concerns\Auditable` registram sozinhos criação, alteração e exclusão
+(quem fez, IP, valores antes/depois — senhas nunca são gravadas). Para auditar um model novo, basta
+adicionar `use Auditable;` nele e incluí-lo em `Auditoria::MODELOS`. Ações que não passam por eventos do
+Eloquent (login, vínculo de alunos em salas) chamam `Auditoria::registrar(...)` diretamente.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Erros de validação voltam como `422` no formato padrão do Laravel (`{ message, errors: { campo: [...] } }`), já em português.
