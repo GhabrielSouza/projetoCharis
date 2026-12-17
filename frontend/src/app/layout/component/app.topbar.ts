@@ -23,8 +23,11 @@ import { AppConfigurator } from './app.configurator';
                 <i class="pi pi-bars"></i>
             </button>
             <a class="layout-topbar-logo" routerLink="/">
-                <img src="imgs/charis5.png" alt="" class="h-8" />
-                <span>Projeto <b>Charis</b></span>
+                <img src="imgs/logo-simbolo.png" alt="" class="h-11" />
+                <span class="flex flex-col leading-none">
+                    <span class="text-[0.6rem] tracking-[0.25em] uppercase text-muted-color font-semibold">Projeto Social</span>
+                    <span class="text-lg font-bold" style="color: var(--primary-color)">Graça em <span class="graca-script text-2xl">Movimento</span></span>
+                </span>
             </a>
         </div>
 

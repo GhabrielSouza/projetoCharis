@@ -9,6 +9,7 @@ import Nora from '@primeuix/themes/nora';
 import { PrimeNG } from 'primeng/config';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { LayoutService } from '@/app/layout/service/layout.service';
+import { CREME_GRACA, TEMA_GRACA, VERDE_GRACA } from '@/app/core/tema';
 
 const presets = {
     Aura,
@@ -55,7 +56,7 @@ declare type SurfacesType = {
                                 }"
                             class="cursor-pointer w-5 h-5 rounded-full flex shrink-0 items-center justify-center outline-offset-1 shadow"
                             [style]="{
-                                    'background-color': primaryColor?.name === 'noir' ? 'var(--text-color)' : primaryColor?.palette?.['500']
+                                    'background-color': primaryColor?.name === 'noir' ? 'var(--text-color)' : primaryColor?.name === 'graca' ? primaryColor?.palette?.['700'] : primaryColor?.palette?.['500']
                                 }"
                         >
                         </button>
@@ -122,6 +123,7 @@ export class AppConfigurator {
     }
 
     surfaces: SurfacesType[] = [
+        { name: 'graca', palette: CREME_GRACA },
         {
             name: 'slate',
             palette: {
@@ -273,7 +275,7 @@ export class AppConfigurator {
     primaryColors = computed<SurfacesType[]>(() => {
         const presetPalette = presets[this.layoutService.layoutConfig().preset as KeyOfType<typeof presets>].primitive;
         const colors = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
-        const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }];
+        const palettes: SurfacesType[] = [{ name: 'graca', palette: VERDE_GRACA }, { name: 'noir', palette: {} }];
 
         colors.forEach((color) => {
             palettes.push({
@@ -288,6 +290,10 @@ export class AppConfigurator {
     getPresetExt() {
         const color: SurfacesType = this.primaryColors().find((c) => c.name === this.selectedPrimaryColor()) || {};
         const preset = this.layoutService.layoutConfig().preset;
+
+        if (color.name === 'graca') {
+            return TEMA_GRACA;
+        }
 
         if (color.name === 'noir') {
             return {

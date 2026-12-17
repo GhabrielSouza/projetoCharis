@@ -456,7 +456,7 @@ export class Financeiro {
             borda: v('--surface-border'),
             verde: v('--p-green-500'),
             vermelho: v('--p-red-400'),
-            paleta: ['--p-primary-500', '--p-orange-400', '--p-cyan-500', '--p-purple-400', '--p-pink-400', '--p-yellow-400', '--p-teal-400', '--p-indigo-400', '--p-gray-400'].map(v)
+            paleta: ['--p-primary-700', '--graca-ouro', '--p-primary-400', '--graca-ouro-claro', '--p-primary-900', '--graca-ouro-escuro', '--p-primary-200', '--p-stone-500', '--p-amber-800'].map(v)
         };
     });
 

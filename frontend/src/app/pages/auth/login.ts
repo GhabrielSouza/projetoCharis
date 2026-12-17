@@ -17,10 +17,10 @@ import { AppFloatingConfigurator } from '@/app/layout/component/app.floatingconf
         <app-floating-configurator />
         <div class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-screen overflow-hidden">
             <div class="flex flex-col items-center justify-center">
-                <div style="border-radius: 56px; padding: 0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%)">
-                    <div class="w-full bg-surface-0 dark:bg-surface-900 py-16 px-8 sm:px-20" style="border-radius: 53px">
+                <div style="border-radius: 56px; padding: 0.3rem; background: linear-gradient(180deg, var(--graca-ouro) 10%, rgba(212, 154, 47, 0) 30%)">
+                    <div class="w-full bg-surface-0 dark:bg-surface-900 py-12 px-8 sm:px-20" style="border-radius: 53px">
                         <div class="text-center mb-8">
-                            <img src="imgs/charis_logo.png" alt="Projeto Charis" class="mb-6 mx-auto w-56" />
+                            <img src="imgs/logo-graca.png" alt="Projeto Social Graça em Movimento" class="mb-6 mx-auto w-60" />
                             <div class="text-surface-900 dark:text-surface-0 text-3xl font-medium mb-3">Bem-vindo(a)!</div>
                             <span class="text-muted-color font-medium">Entre para continuar</span>
                         </div>

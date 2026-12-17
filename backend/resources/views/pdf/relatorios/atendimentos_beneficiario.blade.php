@@ -25,7 +25,7 @@
             font-size: 20px;
             font-weight: bold;
             text-align: center;
-            color: #005c2e;
+            color: #3a5216;
             margin: 10px 0 5px;
             text-transform: uppercase;
         }
@@ -44,10 +44,10 @@
         }
 
         .section-header {
-            background-color: #dff0d8;
+            background-color: #e5edd3;
             font-weight: bold;
             padding: 6px 10px;
-            border-bottom: 1px solid #c5e1a5;
+            border-bottom: 1px solid #cddca9;
         }
 
         .info-table {
@@ -87,11 +87,11 @@
     <table class="header-table">
         <tr>
             <td style="width:40%; text-align:left;">
-                <img src="{{ public_path('imgs/pdf/charis_logo.png') }}" width="150" alt="Projeto Charis">
+                <img src="{{ public_path('imgs/pdf/logo-graca.png') }}" width="72" alt="Projeto Social Graça em Movimento">
             </td>
             <td style="width:20%;"></td>
             <td style="width:40%; text-align:right;">
-                <img src="{{ public_path('imgs/pdf/ipbrive_logo.png') }}" width="100" alt="IPBRive">
+                <img src="{{ public_path('imgs/pdf/igreja_logo.png') }}" width="105" alt="2ª Igreja Presbiteriana de Bom Jesus do Itabapoana">
             </td>
         </tr>
     </table>
@@ -137,7 +137,7 @@
 
     <!-- Rodapé -->
     <div class="footer">
-        <p>Rua Theodoro Pinto de Souza, s/nº, Rive - Alegre/ES</p>
+        <p>Rua Guaçuí, Lia Márcia - Bom Jesus do Itabapoana/RJ - CEP 28360-000</p>
         <p style="font-style: italic;">“...de graça recebestes, de graça dai.” (Jesus)</p>
     </div>
 </body>

@@ -22,3 +22,30 @@
     color: var(--text-color-secondary);
     margin-bottom: 0.15rem;
 }
+
+/* Identidade visual: Projeto Social Graça em Movimento */
+:root {
+    --graca-verde: #3a5216;
+    --graca-ouro: #d49a2f;
+    --graca-ouro-escuro: #b4831c;
+    --graca-ouro-claro: #f2bf4a;
+}
+
+.graca-script {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: var(--graca-ouro-escuro);
+}
+
+.app-dark .graca-script {
+    color: var(--graca-ouro-claro);
+}
+
+/* Títulos das seções do menu em dourado */
+.layout-menu .layout-root-menuitem > .layout-menuitem-root-text {
+    color: var(--graca-ouro-escuro);
+}
+
+.app-dark .layout-menu .layout-root-menuitem > .layout-menuitem-root-text {
+    color: var(--graca-ouro-claro);
+}

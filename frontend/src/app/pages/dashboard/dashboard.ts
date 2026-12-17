@@ -119,9 +119,9 @@ export class Dashboard {
             texto: v('--text-color'),
             textoSecundario: v('--text-color-secondary'),
             borda: v('--surface-border'),
-            primaria: v('--p-primary-500'),
-            primariaClara: v('--p-primary-200'),
-            paleta: [v('--p-primary-500'), v('--p-orange-400'), v('--p-cyan-500'), v('--p-purple-400'), v('--p-pink-400'), v('--p-yellow-400')]
+            primaria: v('--p-primary-600'),
+            primariaClara: v('--graca-ouro-claro'),
+            paleta: [v('--p-primary-600'), v('--graca-ouro'), v('--p-primary-300'), v('--graca-ouro-claro'), v('--p-primary-800'), v('--graca-ouro-escuro')]
         };
     });
 
@@ -129,10 +129,10 @@ export class Dashboard {
         const t = this.dados()?.totais;
         if (!t) return [];
         return [
-            { titulo: 'Beneficiários', valor: t.beneficiarios, icone: 'pi-users', fundo: 'bg-blue-100 dark:bg-blue-400/10', corIcone: 'text-blue-500', detalhe: `${t.beneficiarios_ativos} ativos`, link: '/beneficiarios' },
-            { titulo: 'Profissionais', valor: t.profissionais, icone: 'pi-id-card', fundo: 'bg-orange-100 dark:bg-orange-400/10', corIcone: 'text-orange-500', detalhe: 'cadastrados', link: '/profissionais' },
-            { titulo: 'Atendimentos', valor: t.atendimentos, icone: 'pi-heart', fundo: 'bg-cyan-100 dark:bg-cyan-400/10', corIcone: 'text-cyan-500', detalhe: `${t.agendamentos_pendentes} agendamentos pendentes`, link: '/atendimentos' },
-            { titulo: 'Cestas entregues', valor: t.cestas, icone: 'pi-shopping-bag', fundo: 'bg-purple-100 dark:bg-purple-400/10', corIcone: 'text-purple-500', detalhe: 'unidades no total', link: '/cestas' }
+            { titulo: 'Beneficiários', valor: t.beneficiarios, icone: 'pi-users', fundo: 'bg-primary-100 dark:bg-primary-400/10', corIcone: 'text-primary-700 dark:text-primary-300', detalhe: `${t.beneficiarios_ativos} ativos`, link: '/beneficiarios' },
+            { titulo: 'Profissionais', valor: t.profissionais, icone: 'pi-id-card', fundo: 'bg-yellow-100 dark:bg-yellow-400/10', corIcone: 'text-yellow-600', detalhe: 'cadastrados', link: '/profissionais' },
+            { titulo: 'Atendimentos', valor: t.atendimentos, icone: 'pi-heart', fundo: 'bg-primary-100 dark:bg-primary-400/10', corIcone: 'text-primary-700 dark:text-primary-300', detalhe: `${t.agendamentos_pendentes} agendamentos pendentes`, link: '/atendimentos' },
+            { titulo: 'Cestas entregues', valor: t.cestas, icone: 'pi-shopping-bag', fundo: 'bg-yellow-100 dark:bg-yellow-400/10', corIcone: 'text-yellow-600', detalhe: 'unidades no total', link: '/cestas' }
         ];
     });
 
@@ -159,7 +159,7 @@ export class Dashboard {
         const porArea = this.dados()?.profissionais_por_area ?? {};
         return {
             labels: Object.keys(porArea),
-            datasets: [{ label: 'Profissionais', data: Object.values(porArea), backgroundColor: this.tema().paleta[2], borderRadius: 6 }]
+            datasets: [{ label: 'Profissionais', data: Object.values(porArea), backgroundColor: this.tema().primaria, borderRadius: 6 }]
         };
     });
 
