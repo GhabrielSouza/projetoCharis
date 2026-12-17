@@ -14,6 +14,7 @@ use App\Http\Controllers\ProfissionalController;
 use App\Http\Controllers\RelatorioController;
 use App\Http\Controllers\SalaController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\WhatsAppWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +26,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+
+// Webhook do bot de WhatsApp (Meta Cloud API) — público, validado por assinatura.
+Route::get('/whatsapp/webhook', [WhatsAppWebhookController::class, 'verificar']);
+Route::post('/whatsapp/webhook', [WhatsAppWebhookController::class, 'receber'])->middleware('throttle:120,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     // ------------------------------------------------------------ todos os perfis

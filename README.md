@@ -81,3 +81,29 @@ adicionar `use Auditable;` nele e incluí-lo em `Auditoria::MODELOS`. Ações qu
 Eloquent (login, vínculo de alunos em salas) chamam `Auditoria::registrar(...)` diretamente.
 
 Erros de validação voltam como `422` no formato padrão do Laravel (`{ message, errors: { campo: [...] } }`), já em português.
+
+### Bot do WhatsApp
+
+Bot de atendimento **sem IA**, só com menus, ligado direto à WhatsApp Cloud API da Meta.
+
+| Opção do menu | O que faz |
+| --- | --- |
+| 1 - Próximo agendamento | Pede CPF + data de nascimento, mostra o próximo agendamento pendente e permite cancelar (a secretaria é notificada) |
+| 2 - Cesta básica | Texto fixo |
+| 3 - Horários e endereço | Texto fixo |
+| 4 - Recado | Vira uma notificação para admin/secretaria, com botão "Responder" que abre o WhatsApp |
+
+- Fluxo: `app/Services/WhatsApp/FluxoAtendimento.php` (máquina de estados; o estado de cada número fica em `bot_conversas`).
+- Textos fixos e tempo de expiração (30 min): `config/bot.php`.
+- Webhook público: `GET|POST /api/whatsapp/webhook`, validado pela assinatura `X-Hub-Signature-256`.
+- Testes: `tests/Feature/WhatsAppBotTest.php`.
+
+**Configuração na Meta (uma vez):**
+
+1. Crie um app do tipo *Business* em developers.facebook.com e adicione o produto **WhatsApp**.
+2. Cadastre o número do bot (um chip exclusivo, que não pode estar ativo no app do WhatsApp).
+3. Gere um **token permanente** de usuário do sistema no Meta Business (permissões `whatsapp_business_messaging` e `whatsapp_business_management`).
+4. Preencha no `.env`: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET` (Configurações do app → Básico) e um `WHATSAPP_VERIFY_TOKEN` inventado por você.
+5. Em WhatsApp → Configuração, cadastre o webhook `https://SEU-DOMINIO/api/whatsapp/webhook` com o mesmo verify token e assine o campo **messages**.
+
+O webhook precisa de HTTPS público, então só funciona com o sistema no ar (ou via túnel, como ngrok, para testes).

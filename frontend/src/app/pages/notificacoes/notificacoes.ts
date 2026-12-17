@@ -25,12 +25,20 @@ import { NotificacaoService } from '@/app/core/services/recursos.service';
                 @for (n of pagina()?.data ?? []; track n.id) {
                     <li class="flex items-center gap-4 py-4 border-b border-surface last:border-b-0" [class.opacity-60]="n.data_leitura">
                         <div class="flex items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-400/10 shrink-0" style="width: 2.75rem; height: 2.75rem">
-                            <i class="pi {{ n.tipo === 'aniversario' ? 'pi-gift' : 'pi-bell' }} text-yellow-500 text-xl!"></i>
+                            <i class="pi {{ icone(n) }} text-yellow-500 text-xl!"></i>
                         </div>
                         <div class="grow">
                             <div class="font-medium" [class.font-bold]="!n.data_leitura">{{ n.titulo }}</div>
+                            @if (n.dados?.['mensagem']) {
+                                <div class="my-1 whitespace-pre-line">"{{ n.dados?.['mensagem'] }}"</div>
+                            }
                             <div class="text-muted-color text-sm">{{ n.created_at | date: "dd/MM/yyyy 'às' HH:mm" }}</div>
                         </div>
+                        @if (linkWhatsApp(n); as wa) {
+                            <a [href]="wa" target="_blank" rel="noopener">
+                                <p-button icon="pi pi-whatsapp" label="Responder" [outlined]="true" size="small" severity="success" />
+                            </a>
+                        }
                         @if (linkProfissional(n); as link) {
                             <p-button icon="pi pi-external-link" [text]="true" [rounded]="true" [routerLink]="link" ariaLabel="Abrir" />
                         }
@@ -82,6 +90,17 @@ export class Notificacoes implements OnInit {
             },
             error: (e) => this.notify.erro(e)
         });
+    }
+
+    icone(n: Notificacao): string {
+        if (n.tipo === 'aniversario') return 'pi-gift';
+        return n.tipo.startsWith('whatsapp') ? 'pi-whatsapp' : 'pi-bell';
+    }
+
+    /** Abre uma conversa no WhatsApp da secretaria com quem deixou o recado. */
+    linkWhatsApp(n: Notificacao): string | null {
+        const telefone = String(n.dados?.['telefone'] ?? '').replace(/\D/g, '');
+        return n.tipo.startsWith('whatsapp') && telefone ? `https://wa.me/${telefone}` : null;
     }
 
     linkProfissional(n: Notificacao): unknown[] | null {
